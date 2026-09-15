@@ -30,9 +30,12 @@ function ingestPacket(rawPacket) {
   }
 
   // The gateway node is the one physically wired to this backend (USB serial).
-  nodes.upsertNode({ nodeId: config.ingestion.gatewayNodeId, nodeType: 'GATEWAY', status: 'ONLINE' });
+  const gatewayNode = nodes.upsertNode({ nodeId: config.ingestion.gatewayNodeId, nodeType: 'GATEWAY', status: 'ONLINE' });
   // The source node is the citizen access node that originated this report.
-  nodes.upsertNode({ nodeId: data.sourceNode, nodeType: 'ACCESS', status: 'ONLINE' });
+  const sourceNode = nodes.upsertNode({ nodeId: data.sourceNode, nodeType: 'ACCESS', status: 'ONLINE' });
+
+  eventBus.emit('node:updated', gatewayNode);
+  eventBus.emit('node:updated', sourceNode);
 
   const existing = emergencyReports.getReportByMessageId(data.messageId);
   if (existing) {

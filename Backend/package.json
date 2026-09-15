@@ -17,7 +17,7 @@
     "test:system": "node --test tests/system/*.test.js"
   },
   "dependencies": {
-    "better-sqlite3": "^11.3.0",
+    "better-sqlite3": "^13.0.3",
     "cors": "^2.8.5",
     "dotenv": "^16.4.5",
     "express": "^4.19.2",
@@ -29,12 +29,18 @@
     "nodemon": "^3.1.4"
   },
   "optionalDependencies": {
-    "serialport": "^12.0.0",
-    "@serialport/parser-readline": "^12.0.0"
+    "@serialport/parser-readline": "^12.0.0",
+    "serialport": "^12.0.0"
   },
   "nodemonConfig": {
-    "watch": ["src"],
+    "watch": [
+      "src"
+    ],
     "ext": "js,json,sql",
-    "ignore": ["data/*", "*.csv", "*.pdf"]
+    "ignore": [
+      "data/*",
+      "*.csv",
+      "*.pdf"
+    ]
   }
 }

@@ -1,12 +1,29 @@
 const { ingestPacket } = require('./ingestPacket');
 const config = require('../config');
 
+const { db } = require('../db');
+
 const SIMULATED_NODES = ['NODE_A1', 'NODE_A2', 'NODE_A3'];
 const TYPES = ['MEDICAL', 'FIRE', 'TRAPPED', 'FOOD', 'WATER', 'SHELTER', 'OTHER'];
 const PRIORITIES = ['CRITICAL', 'MEDIUM', 'LOW'];
 const LOCATIONS = ['BUILDING_A', 'BUILDING_B', 'HOSTEL_C', 'LIBRARY', 'CAFETERIA'];
 
-let counter = 1000;
+function getInitialCounter() {
+  try {
+    const row = db
+      .prepare("SELECT message_id FROM emergency_reports WHERE message_id LIKE 'SIM-%' ORDER BY report_id DESC LIMIT 1")
+      .get();
+    if (row && row.message_id) {
+      const match = row.message_id.match(/SIM-(\d+)/);
+      if (match) return parseInt(match[1], 10);
+    }
+  } catch (err) {
+    // fallback if table is missing or empty
+  }
+  return 1000;
+}
+
+let counter = getInitialCounter();
 let lastPacket = null;
 
 function randomFrom(arr) {

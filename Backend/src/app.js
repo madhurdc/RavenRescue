@@ -23,7 +23,10 @@ app.get('/health', (req, res) => {
   }
 });
 
+const path = require('path');
+
 app.use('/api', require('./routes'));
+app.use(express.static(path.join(__dirname, '..', 'public')));
 
 app.use((req, res) => {
   res.status(404).json({ error: 'Not found' });
