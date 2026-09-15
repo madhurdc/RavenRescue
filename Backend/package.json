@@ -1,0 +1,40 @@
+{
+  "name": "emergency-backend",
+  "version": "0.1.0",
+  "description": "Offline Emergency Reporting System - Backend (Node.js + Express + WebSocket + SQLite)",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "db:reset": "node scripts/reset-db.js",
+    "ws:test": "node scripts/ws-test-client.js",
+    "test": "node --test",
+    "test:unit": "node --test tests/unit/*.test.js",
+    "test:integration": "node --test tests/integration/*.test.js",
+    "test:system": "node --test tests/system/*.test.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.3.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "morgan": "^1.10.0",
+    "pdfkit": "^0.15.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  },
+  "optionalDependencies": {
+    "serialport": "^12.0.0",
+    "@serialport/parser-readline": "^12.0.0"
+  },
+  "nodemonConfig": {
+    "watch": ["src"],
+    "ext": "js,json,sql",
+    "ignore": ["data/*", "*.csv", "*.pdf"]
+  }
+}
