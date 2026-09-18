@@ -13,10 +13,56 @@ try {
 const { ingestPacket } = require('./ingestPacket');
 const config = require('../config');
 
+// ─── Compact → Full key translation (Approach B) ────────────
+// The firmware uses short keys to minimize nRF24L01 chunk count
+// (32-byte payloads). This map translates them to the full-length
+// keys that packetSchema.js expects, so the rest of the backend
+// needs zero changes.
+const COMPACT_KEY_MAP = {
+  id:   'messageId',
+  src:  'sourceNode',
+  // 'type' stays as 'type' — packetSchema.js already accepts it
+  pri:  'priority',
+  ppl:  'peopleCount',
+  loc:  'location',
+  eld:  'elderlyOrDisability',
+  rsc:  'immediateRescue',
+  hop:  'hopCount',
+  ts:   'timestamp',
+};
+
 /**
- * Mirrors Workflow.md's Gateway Software spec: read newline-delimited JSON
- * packets from the gateway's USB serial connection, decode, and hand each
- * one to the same ingestPacket() pipeline the simulator uses.
+ * Translates a packet from compact firmware keys to full-length
+ * backend keys. Unknown keys are passed through unchanged.
+ */
+function translateCompactKeys(compact) {
+  const full = {};
+  for (const [key, value] of Object.entries(compact)) {
+    const mappedKey = COMPACT_KEY_MAP[key] || key;
+    full[mappedKey] = value;
+  }
+  return full;
+}
+
+/**
+ * Strips the "SOS:" prefix that the Gateway Node prepends to every
+ * packet line. Returns null if the line isn't an SOS packet (e.g.
+ * debug output like "[GATEWAY] Ready..." — these are ignored).
+ */
+function stripSosPrefix(line) {
+  const trimmed = line.trim();
+  if (trimmed.startsWith('SOS:')) {
+    return trimmed.slice(4);
+  }
+  // Not an SOS line — could be a debug/boot message from the gateway.
+  return null;
+}
+
+/**
+ * Mirrors Workflow.md's Gateway Software spec: read newline-delimited
+ * packets from the gateway's USB serial connection, strip the SOS:
+ * prefix, translate compact keys, and hand each one to the same
+ * ingestPacket() pipeline the simulator uses.
  */
 function startSerialListener() {
   if (!SerialPort) {
@@ -43,19 +89,32 @@ function startSerialListener() {
   });
 
   parser.on('data', (line) => {
-    let packet;
-    try {
-      packet = JSON.parse(line);
-    } catch (err) {
-      console.error('[serial] Failed to parse line as JSON:', line);
+    const jsonStr = stripSosPrefix(line);
+    if (jsonStr === null) {
+      // Debug/boot message from the gateway — log it but don't process.
+      // Filter out split lines that spam the terminal due to newline bugs in the payload.
+      if (!line.includes('(total delivered:') && !line.includes('[GATEWAY]') && !line.includes('[nRF]')) {
+        console.log(`[serial] (gateway) ${line.trim()}`);
+      }
       return;
     }
 
-    const result = ingestPacket(packet);
-    console.log(`[serial] ${result.status} — ${packet.messageId ?? '(no messageId)'}`);
+    let packet;
+    try {
+      packet = JSON.parse(jsonStr);
+    } catch (err) {
+      console.error('[serial] Failed to parse SOS payload as JSON:', jsonStr);
+      return;
+    }
+
+    // Translate compact firmware keys → full backend keys
+    const translated = translateCompactKeys(packet);
+
+    const result = ingestPacket(translated);
+    console.log(`[serial] ${result.status} — ${translated.messageId ?? '(no messageId)'}`);
   });
 
   return port;
 }
 
-module.exports = { startSerialListener };
+module.exports = { startSerialListener, translateCompactKeys, stripSosPrefix };

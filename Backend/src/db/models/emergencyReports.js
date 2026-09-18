@@ -115,6 +115,37 @@ function assignReport(reportId, assignedTo) {
   return getReportById(reportId);
 }
 
+/**
+ * Find a recent report with the same location and emergency type,
+ * received within `withinMinutes` minutes and not yet resolved.
+ * Used for content-based duplicate detection (PRD time-window merging).
+ */
+function findRecentByLocationAndType(location, emergencyType, withinMinutes = 5) {
+  return db.prepare(`
+    SELECT * FROM emergency_reports
+    WHERE location = @location
+      AND emergency_type = @emergencyType
+      AND received_at > datetime('now', '-' || @minutes || ' minutes')
+      AND status != 'RESOLVED'
+    ORDER BY received_at DESC
+    LIMIT 1
+  `).get({ location, emergencyType, minutes: withinMinutes });
+}
+
+/**
+ * Increment the people_count and duplicate_count on an existing report
+ * when a content-duplicate is merged into it.
+ */
+function incrementPeopleCount(reportId, additionalCount) {
+  db.prepare(`
+    UPDATE emergency_reports
+    SET people_count = people_count + @additionalCount,
+        duplicate_count = duplicate_count + 1
+    WHERE report_id = @reportId
+  `).run({ reportId, additionalCount });
+  return getReportById(reportId);
+}
+
 module.exports = {
   createReport,
   getReportById,
@@ -123,4 +154,6 @@ module.exports = {
   updateReportStatus,
   updateVerificationStatus,
   assignReport,
+  findRecentByLocationAndType,
+  incrementPeopleCount,
 };

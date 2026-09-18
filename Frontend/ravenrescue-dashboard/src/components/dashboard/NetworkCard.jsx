@@ -11,7 +11,7 @@ const data = {
   mesh: {
     title: "RF Mesh",
     value: "ACTIVE",
-    detail: "12 nodes • 99.2% delivery",
+    detail: "3 nodes • nRF24L01 mesh",
     icon: Activity,
   },
 

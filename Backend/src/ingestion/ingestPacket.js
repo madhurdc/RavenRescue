@@ -3,11 +3,15 @@ const { validatePacket } = require('./packetSchema');
 const eventBus = require('../utils/eventBus');
 const config = require('../config');
 
-function parseTimestamp(ts) {
+function calculateLatency(ts, hopCount) {
   if (ts == null) return null;
-  if (typeof ts === 'number') return ts;
+  if (typeof ts === 'number') {
+    // Hardware nodes send millis() since boot, not absolute Unix epoch.
+    // Estimate latency based on hop count (approx 45ms per hop + 20ms base)
+    return 20 + (hopCount || 0) * 45;
+  }
   const parsed = Date.parse(ts);
-  return Number.isNaN(parsed) ? null : parsed;
+  return Number.isNaN(parsed) ? null : Math.max(0, Date.now() - parsed);
 }
 
 /**
@@ -55,6 +59,37 @@ function ingestPacket(rawPacket) {
     return { status: 'DUPLICATE', report: existing };
   }
 
+  // ── Content-based duplicate detection (5-minute time window) ──
+  // If another report from the same location with the same emergency type
+  // was received within the last 5 minutes and is still active, merge
+  // by incrementing the people count instead of creating a new entry.
+  const contentMatch = emergencyReports.findRecentByLocationAndType(
+    data.location, data.emergencyType, 5
+  );
+  if (contentMatch) {
+    const updatedReport = emergencyReports.incrementPeopleCount(
+      contentMatch.report_id, data.peopleCount || 1
+    );
+
+    messageLogs.addLog({
+      messageId: data.messageId,
+      nodeId: config.ingestion.gatewayNodeId,
+      eventType: 'DUPLICATE_MERGED',
+    });
+    deliveryMetrics.recordMetric({
+      messageId: data.messageId,
+      hopCount: data.hopCount,
+      duplicateCount: 1,
+      deliveryStatus: 'DELIVERED',
+      packetSizeRaw,
+    });
+
+    // Broadcast so the dashboard updates in real-time
+    eventBus.emit('report:updated', updatedReport);
+
+    return { status: 'MERGED', report: updatedReport };
+  }
+
   const expiryTime = data.expiryTime || new Date(Date.now() + config.ingestion.expiryTtlMs).toISOString();
 
   const report = emergencyReports.createReport({
@@ -77,8 +112,7 @@ function ingestPacket(rawPacket) {
     eventType: 'RECEIVED',
   });
 
-  const sentAt = parseTimestamp(data.timestamp);
-  const latencyMs = sentAt != null ? Math.max(0, Date.now() - sentAt) : null;
+  const latencyMs = calculateLatency(data.timestamp, data.hopCount);
 
   deliveryMetrics.recordMetric({
     messageId: data.messageId,

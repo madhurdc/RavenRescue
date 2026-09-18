@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 import Sidebar from "./components/layout/Sidebar";
 import TopBar from "./components/layout/TopBar";
@@ -11,7 +11,43 @@ import Teams from "./pages/Teams";
 import Statistics from "./pages/Statistics";
 import Settings from "./pages/Settings";
 
-import mockIncidents from "./data/mockIncidents";
+import { fetchReports } from "./services/api";
+import { connectWebSocket } from "./services/websocket";
+
+function mapReportToIncident(report) {
+  if (!report) return null;
+  const rId = report.report_id || report.id;
+  const mId = report.message_id || (rId ? `RR-${rId}` : "RR-1000");
+
+  return {
+    id: mId,
+    rawId: rId,
+    messageId: mId,
+    type: String(report.emergency_type || report.type || "other").toLowerCase(),
+    priority: String(report.priority || "medium").toLowerCase(),
+    status: String(report.status || "reported").toLowerCase(),
+    verificationStatus: String(
+      report.verification_status || report.verificationStatus || "UNVERIFIED"
+    ).toUpperCase(),
+    location: report.location || "Unknown location",
+    victims: Number(report.people_count ?? report.victims ?? 1),
+    details:
+      report.details ||
+      `Emergency report received from ${
+        report.source_node || "node"
+      } at ${report.location || "location"}. Type: ${
+        report.emergency_type || "SOS"
+      }, Priority: ${report.priority || "Medium"}.`,
+    received: report.received_at
+      ? new Date(String(report.received_at).replace(" ", "T")).toLocaleTimeString()
+      : report.received || "Just now",
+    receivedAt: report.received_at,
+    lat: Number(report.latitude ?? report.lat ?? 12.9716),
+    lng: Number(report.longitude ?? report.lng ?? 77.5946),
+    hops: Number(report.hop_count ?? report.hops ?? 1),
+    sourceNode: report.source_node || "GATEWAY",
+  };
+}
 
 function App() {
   // =========================================================
@@ -43,7 +79,53 @@ function App() {
   // INCIDENT STATE
   // =========================================================
 
-  const [incidents, setIncidents] = useState(mockIncidents);
+  const [incidents, setIncidents] = useState([]);
+
+  // Fetch from backend and listen to WebSocket
+  useEffect(() => {
+    let isMounted = true;
+    fetchReports(50).then((reports) => {
+      if (!isMounted) return;
+      if (reports && reports.length > 0) {
+        setIncidents(reports.map(mapReportToIncident));
+      }
+    });
+
+    const disconnectWS = connectWebSocket((type, data) => {
+      if (type === "INIT") {
+        if (data && data.reports && data.reports.length > 0) {
+          setIncidents(data.reports.map(mapReportToIncident));
+        }
+      } else if (type === "report:new") {
+        if (data) {
+          const newIncident = mapReportToIncident(data);
+          setIncidents((prev) => {
+            const exists = prev.some(
+              (item) => item.id === newIncident.id || item.rawId === newIncident.rawId
+            );
+            if (exists) return prev;
+            return [newIncident, ...prev];
+          });
+        }
+      } else if (type === "report:updated") {
+        if (data) {
+          const updatedIncident = mapReportToIncident(data);
+          setIncidents((prev) =>
+            prev.map((item) =>
+              item.rawId === updatedIncident.rawId || item.id === updatedIncident.id
+                ? { ...item, ...updatedIncident }
+                : item
+            )
+          );
+        }
+      }
+    });
+
+    return () => {
+      isMounted = false;
+      disconnectWS();
+    };
+  }, []);
 
   const [selectedIncident, setSelectedIncident] = useState(null);
 

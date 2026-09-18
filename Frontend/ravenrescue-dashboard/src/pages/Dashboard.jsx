@@ -3,7 +3,7 @@ import StatCard from "../components/dashboard/StatCard";
 import ActivityFeed from "../components/dashboard/ActivityFeed";
 import EmergencyMap from "../components/map/EmergencyMap";
 import { fetchAnalyticsSummary, fetchDeliveryStats } from "../services/api";
-import { connectWebSocket } from "../services/websocket";
+
 
 export default function Dashboard({
   incidents = [],
@@ -16,7 +16,7 @@ export default function Dashboard({
   const [summary, setSummary] = useState(null);
   const [delivery, setDelivery] = useState(null);
 
-  // Fetch initial REST data & set up live WebSocket listener
+  // Fetch REST data when incidents change
   useEffect(() => {
     let isMounted = true;
 
@@ -32,20 +32,10 @@ export default function Dashboard({
 
     loadData();
 
-    const disconnectWS = connectWebSocket((type) => {
-      if (!isMounted) return;
-
-      // Re-fetch summary or delivery on events or update local state
-      if (type === "INIT" || type === "report:new" || type === "report:updated" || type === "node:updated") {
-        loadData();
-      }
-    });
-
     return () => {
       isMounted = false;
-      disconnectWS();
     };
-  }, []);
+  }, [incidents]);
 
   // Fallback values calculated from props if backend is offline/loading
   const fallbackCritical = incidents.filter(
@@ -72,7 +62,7 @@ export default function Dashboard({
 
   const nodesVal = summary?.onlineNodes != null
     ? `${summary.onlineNodes} / ${summary.totalNodes ?? summary.onlineNodes}`
-    : "8 / 12";
+    : "0 / 3";
 
   const deliveryVal = delivery?.deliverySuccessRate != null
     ? `${Number(delivery.deliverySuccessRate).toFixed(1)}%`
@@ -84,11 +74,11 @@ export default function Dashboard({
 
   return (
     <main className="flex-1 overflow-y-auto bg-[#070a0f]">
-      <div className="p-6 space-y-6">
+      <div className="p-6 space-y-4">
         {/* =========================================================
             1. KPI SECTION (4x2 RESPONSIVE GRID)
             ========================================================= */}
-        <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {/* Row 1 */}
           <StatCard
             type="total"
@@ -151,9 +141,9 @@ export default function Dashboard({
         {/* =========================================================
             2. MAP & 3. ACTIVITY FEED (SPLIT SECTION)
             ========================================================= */}
-        <section className="grid grid-cols-1 lg:grid-cols-[1.7fr_1.1fr] gap-5 min-h-[520px]">
+        <section className="grid grid-cols-1 lg:grid-cols-[1.7fr_1.1fr] gap-4 min-h-[420px]">
           {/* EXISTING MAP */}
-          <div className="relative min-h-[480px]">
+          <div className="relative min-h-[380px]">
             <EmergencyMap incidents={incidents} />
 
             {/* Selected incident overlay */}
@@ -235,7 +225,7 @@ export default function Dashboard({
               border-[#202a35]
               rounded-xl
               p-5
-              min-h-[480px]
+              min-h-[380px]
             "
           >
             <ActivityFeed activities={activities} />

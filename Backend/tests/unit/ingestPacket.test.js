@@ -37,6 +37,7 @@ function setup({ existingReport = null } = {}) {
     },
     emergencyReports: {
       getReportByMessageId: () => existingReport,
+      findRecentByLocationAndType: () => null,
       createReport: (args) => { calls.createReport.push(args); return fakeReport; },
     },
     messageLogs: {

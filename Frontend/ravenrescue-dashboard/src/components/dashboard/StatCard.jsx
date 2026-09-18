@@ -78,8 +78,8 @@ export default function StatCard({ type, value, label, description }) {
         rounded-xl
         bg-[#0d131a]
         border border-[#202a35]
-        p-4
-        lg:p-5
+        p-3
+        lg:p-3.5
         transition-all
         duration-300
         hover:-translate-y-1
@@ -115,7 +115,7 @@ export default function StatCard({ type, value, label, description }) {
           items-center
           justify-center
           h-full
-          min-h-[120px]
+          min-h-[90px]
           lg:hidden
         "
       >
@@ -124,8 +124,8 @@ export default function StatCard({ type, value, label, description }) {
         <div
           className={`
             flex
-            h-10
-            w-10
+            h-8
+            w-8
             items-center
             justify-center
             rounded-xl
@@ -141,8 +141,8 @@ export default function StatCard({ type, value, label, description }) {
 
         <div
           className="
-            mt-3
-            text-2xl
+            mt-2
+            text-xl
             font-bold
             leading-none
             tracking-tight
@@ -181,8 +181,8 @@ export default function StatCard({ type, value, label, description }) {
           <div
             className={`
               flex
-              h-10
-              w-10
+              h-8
+              w-8
               shrink-0
               items-center
               justify-center
@@ -200,9 +200,9 @@ export default function StatCard({ type, value, label, description }) {
 
         <div
           className="
-            mt-3
-            text-2xl
-            xl:text-3xl
+            mt-2
+            text-xl
+            xl:text-2xl
             font-bold
             leading-none
             tracking-tight
@@ -217,7 +217,7 @@ export default function StatCard({ type, value, label, description }) {
         {description && (
           <div
             className="
-              mt-3
+              mt-1.5
               text-[10px]
               leading-[1.45]
               text-gray-500

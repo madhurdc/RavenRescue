@@ -33,6 +33,7 @@ CREATE TABLE IF NOT EXISTS emergency_reports (
     verification_status IN ('UNVERIFIED', 'VERIFIED', 'ASSIGNED', 'IN_PROGRESS', 'RESOLVED')
   ),
   assigned_to           TEXT,
+  duplicate_count       INTEGER DEFAULT 0,
   expiry_time           DATETIME,
   received_at           DATETIME DEFAULT CURRENT_TIMESTAMP,
   acknowledged_at       DATETIME,
@@ -44,7 +45,7 @@ CREATE TABLE IF NOT EXISTS message_logs (
   message_id  TEXT NOT NULL,
   node_id     TEXT REFERENCES nodes (node_id),
   event_type  TEXT NOT NULL CHECK (
-    event_type IN ('RECEIVED', 'FORWARDED', 'DUPLICATE_IGNORED', 'EXPIRED', 'RELAY_QUEUED')
+    event_type IN ('RECEIVED', 'FORWARDED', 'DUPLICATE_IGNORED', 'DUPLICATE_MERGED', 'EXPIRED', 'RELAY_QUEUED')
   ),
   timestamp   DATETIME DEFAULT CURRENT_TIMESTAMP
 );
@@ -78,6 +79,7 @@ CREATE TABLE IF NOT EXISTS sync_queue (
 CREATE INDEX IF NOT EXISTS idx_reports_status ON emergency_reports (status);
 CREATE INDEX IF NOT EXISTS idx_reports_priority ON emergency_reports (priority);
 CREATE INDEX IF NOT EXISTS idx_reports_received_at ON emergency_reports (received_at);
+CREATE INDEX IF NOT EXISTS idx_reports_content_dup ON emergency_reports (location, emergency_type, received_at);
 CREATE INDEX IF NOT EXISTS idx_logs_message_id ON message_logs (message_id);
 CREATE INDEX IF NOT EXISTS idx_metrics_message_id ON delivery_metrics (message_id);
 CREATE INDEX IF NOT EXISTS idx_sync_queue_status ON sync_queue (sync_status);
