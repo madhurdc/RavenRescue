@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+
+    <meta name="theme-color" content="#080c16" />
+
+    <title>RavenRescue SOS</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- Background -->
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <main class="app">
+      <!-- HEADER -->
+      <header class="header">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2L3 6.5 12 11l9-4.5L12 2Z"></path>
+            <path d="M3 12l9 4.5 9-4.5"></path>
+            <path d="M3 17l9 4.5 9-4.5"></path>
+          </svg>
+        </div>
+
+        <div>
+          <h1>RavenRescue</h1>
+          <p>OFFLINE EMERGENCY NETWORK</p>
+        </div>
+
+        <div class="network-status">
+          <span></span>
+          LOCAL
+        </div>
+      </header>
+
+      <!-- SOS STATUS -->
+      <section class="status-banner">
+        <div class="pulse">
+          <div class="pulse-ring"></div>
+
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2v10"></path>
+            <path d="M6.3 5.3a8 8 0 1 0 11.4 0"></path>
+          </svg>
+        </div>
+
+        <div>
+          <strong>Emergency Broadcast Ready</strong>
+          <small>Connected to RavenRescue Access Node</small>
+        </div>
+      </section>
+
+      <!-- FORM -->
+      <form id="sosForm">
+        <!-- EMERGENCY TYPE -->
+        <section class="section">
+          <div class="section-heading">
+            <span>01</span>
+            <div>
+              <h2>What happened?</h2>
+              <p>Select the emergency type</p>
+            </div>
+          </div>
+
+          <div class="emergency-grid">
+            <button
+              type="button"
+              class="emergency-card active"
+              data-type="medical"
+            >
+              <div class="card-icon medical">+</div>
+              <div class="card-content">
+                <span>Medical</span>
+                <small>Injury / illness</small>
+              </div>
+            </button>
+
+            <button type="button" class="emergency-card" data-type="trapped">
+              <div class="card-icon trapped">!</div>
+              <div class="card-content">
+                <span>Trapped</span>
+                <small>Need rescue</small>
+              </div>
+            </button>
+
+            <button type="button" class="emergency-card" data-type="fire">
+              <div class="card-icon fire">♨</div>
+              <div class="card-content">
+                <span>Fire</span>
+                <small>Fire emergency</small>
+              </div>
+            </button>
+
+            <button type="button" class="emergency-card" data-type="shelter">
+              <div class="card-icon shelter">⌂</div>
+              <div class="card-content">
+                <span>Shelter</span>
+                <small>Need shelter</small>
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <!-- PRIORITY -->
+        <section class="section">
+          <div class="section-heading">
+            <span>02</span>
+            <div>
+              <h2>Priority level</h2>
+              <p>How urgent is this situation?</p>
+            </div>
+          </div>
+
+          <div class="priority-options">
+            <button type="button" class="priority active" data-priority="4">
+              <b>CRITICAL</b>
+              <span>Immediate danger</span>
+            </button>
+
+            <button type="button" class="priority" data-priority="3">
+              <b>HIGH</b>
+              <span>Severe injury / danger</span>
+            </button>
+
+            <button type="button" class="priority" data-priority="2">
+              <b>MEDIUM</b>
+              <span>Urgent assistance</span>
+            </button>
+
+            <button type="button" class="priority" data-priority="1">
+              <b>LOW</b>
+              <span>Non-critical help</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- PEOPLE -->
+        <section class="section">
+          <div class="section-heading">
+            <span>03</span>
+            <div>
+              <h2>People requiring help</h2>
+              <p>How many people are affected?</p>
+            </div>
+          </div>
+
+          <div class="people-control">
+            <button type="button" id="minusBtn">−</button>
+
+            <div class="people-number">
+              <strong id="peopleValue">1</strong>
+              <span>PERSON</span>
+            </div>
+
+            <button type="button" id="plusBtn">+</button>
+          </div>
+        </section>
+
+        <!-- LOCATION -->
+        <section class="section">
+          <div class="section-heading">
+            <span>04</span>
+            <div>
+              <h2>Your location</h2>
+              <p>GPS location helps rescuers find you</p>
+            </div>
+          </div>
+
+          <div class="location-card">
+            <div class="location-top">
+              <div class="gps-indicator">
+                <span id="gpsDot"></span>
+
+                <div>
+                  <strong id="gpsStatus"> Location not acquired </strong>
+
+                  <small id="gpsMessage">
+                    Tap Locate Me to get your position
+                  </small>
+                </div>
+              </div>
+
+              <button type="button" id="locateBtn" class="locate-btn">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="7"></circle>
+                  <circle cx="12" cy="12" r="2"></circle>
+                  <path d="M12 2v3"></path>
+                  <path d="M12 19v3"></path>
+                  <path d="M2 12h3"></path>
+                  <path d="M19 12h3"></path>
+                </svg>
+
+                Locate Me
+              </button>
+            </div>
+
+            <div class="coordinates">
+              <div>
+                <label>LATITUDE</label>
+                <span id="latitude">--.----</span>
+              </div>
+
+              <div>
+                <label>LONGITUDE</label>
+                <span id="longitude">--.----</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- DETAILS -->
+        <section class="section">
+          <div class="section-heading">
+            <span>05</span>
+            <div>
+              <h2>Location details</h2>
+              <p>Help rescuers identify your exact location</p>
+            </div>
+          </div>
+
+          <textarea
+            id="details"
+            maxlength="300"
+            placeholder="Example: Room 302, Library Building, near East gate..."
+          ></textarea>
+
+          <div class="textarea-footer">
+            <span>Optional but recommended</span>
+            <span> <b id="characterCount">0</b>/300 </span>
+          </div>
+        </section>
+
+        <!-- BROADCAST -->
+        <button type="submit" class="broadcast-btn" id="broadcastBtn">
+          <span class="button-normal">
+            <svg viewBox="0 0 24 24">
+              <path d="M22 2 11 13"></path>
+              <path d="m22 2-7 20-4-9-9-4Z"></path>
+            </svg>
+
+            Broadcast SOS
+          </span>
+
+          <span class="button-loading">
+            <span class="spinner"></span>
+            Broadcasting...
+          </span>
+        </button>
+
+        <p class="privacy-note">
+          Your information is transmitted only through the local RavenRescue
+          emergency network.
+        </p>
+      </form>
+
+      <!-- SUCCESS SCREEN -->
+      <section id="successScreen" class="success-screen">
+        <div class="success-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="m5 12 4 4L19 6"></path>
+          </svg>
+        </div>
+
+        <span class="success-label"> BROADCAST SUCCESSFUL </span>
+
+        <h2>SOS Received by Network</h2>
+
+        <p>
+          Your emergency message has been broadcast through the RavenRescue mesh
+          network.
+        </p>
+
+        <div class="broadcast-id">
+          <span>BROADCAST ID</span>
+
+          <strong id="broadcastId"> RR-000000 </strong>
+        </div>
+
+        <div class="success-info">
+          <div>
+            <span>NETWORK</span>
+            <strong>RavenRescue Mesh</strong>
+          </div>
+
+          <div>
+            <span>STATUS</span>
+            <strong class="online-text"> TRANSMITTED </strong>
+          </div>
+        </div>
+
+        <p class="keep-connected">
+          ⚠ Keep your Wi-Fi connected while waiting for assistance.
+        </p>
+      </section>
+
+      <!-- FOOTER -->
+      <footer>
+        <span>RAVENRESCUE</span>
+        <span>•</span>
+        <span>OFFLINE DISASTER COMMUNICATION</span>
+      </footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

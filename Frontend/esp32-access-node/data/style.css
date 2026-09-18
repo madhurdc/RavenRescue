@@ -1,0 +1,1100 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #070b14;
+  --panel: #101725;
+  --panel-light: #151d2d;
+  --border: rgba(255, 255, 255, 0.09);
+
+  --red: #ff4650;
+  --red-dark: #d92f3a;
+
+  --blue: #45b8ff;
+  --green: #27d7a0;
+
+  --text: #f4f6fa;
+  --muted: #929bad;
+
+  --radius: 18px;
+}
+
+body {
+  min-height: 100vh;
+
+  background:
+    radial-gradient(circle at 15% 10%, rgba(255, 55, 65, 0.1), transparent 30%),
+    radial-gradient(
+      circle at 85% 80%,
+      rgba(40, 170, 255, 0.08),
+      transparent 30%
+    ),
+    var(--bg);
+
+  color: var(--text);
+
+  font-family: Arial, Helvetica, sans-serif;
+
+  padding: 18px;
+}
+
+/* =========================
+   BACKGROUND
+========================= */
+
+.background-glow {
+  position: fixed;
+
+  width: 250px;
+  height: 250px;
+
+  border-radius: 50%;
+
+  filter: blur(100px);
+
+  pointer-events: none;
+}
+
+.glow-one {
+  background: rgba(255, 55, 65, 0.08);
+
+  top: 0;
+  left: -100px;
+}
+
+.glow-two {
+  background: rgba(45, 170, 255, 0.07);
+
+  bottom: -100px;
+  right: -100px;
+}
+
+/* =========================
+   MAIN APP
+========================= */
+
+.app {
+  width: 100%;
+  max-width: 560px;
+
+  margin: auto;
+
+  position: relative;
+
+  background: rgba(15, 22, 36, 0.94);
+
+  border: 1px solid var(--border);
+
+  border-radius: 24px;
+
+  padding: 22px;
+
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  margin-bottom: 22px;
+}
+
+.brand-icon {
+  width: 48px;
+  height: 48px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 15px;
+
+  border: 1px solid rgba(255, 70, 80, 0.5);
+
+  background: radial-gradient(circle, rgba(255, 70, 80, 0.18), transparent);
+}
+
+.brand-icon svg {
+  width: 27px;
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 1.7;
+}
+
+.header h1 {
+  font-size: 22px;
+  letter-spacing: -0.5px;
+}
+
+.header p {
+  margin-top: 3px;
+
+  font-size: 9px;
+  letter-spacing: 1.7px;
+
+  color: var(--muted);
+}
+
+.network-status {
+  margin-left: auto;
+
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  font-size: 9px;
+  letter-spacing: 1px;
+
+  color: var(--green);
+}
+
+.network-status span {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: var(--green);
+
+  box-shadow: 0 0 10px var(--green);
+
+  animation: blink 1.5s infinite;
+}
+
+/* =========================
+   STATUS BANNER
+========================= */
+
+.status-banner {
+  display: flex;
+  align-items: center;
+
+  gap: 13px;
+
+  padding: 13px;
+
+  margin-bottom: 26px;
+
+  border-radius: 15px;
+
+  background: linear-gradient(
+    90deg,
+    rgba(255, 70, 80, 0.1),
+    rgba(255, 70, 80, 0.02)
+  );
+
+  border: 1px solid rgba(255, 70, 80, 0.18);
+}
+
+.pulse {
+  width: 42px;
+  height: 42px;
+
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  position: relative;
+
+  border-radius: 50%;
+
+  background: rgba(255, 70, 80, 0.12);
+}
+
+.pulse svg {
+  width: 20px;
+
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 3;
+}
+
+.pulse-ring {
+  position: absolute;
+
+  inset: -5px;
+
+  border-radius: 50%;
+
+  border: 1px solid rgba(230, 23, 33, 0.3);
+
+  animation: pulse 2s infinite;
+}
+
+.status-banner strong {
+  display: block;
+
+  font-size: 13px;
+  letter-spacing: 0.8px;
+}
+
+.status-banner small {
+  display: block;
+
+  margin-top: 4px;
+
+  color: var(--muted);
+
+  font-size: 11px;
+  letter-spacing: 0.6px;
+}
+
+/* =========================
+   SECTIONS
+========================= */
+
+.section {
+  margin-bottom: 27px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 10px;
+
+  margin-bottom: 12px;
+}
+
+.section-heading > span {
+  width: 25px;
+  height: 25px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 8px;
+
+  font-size: 9px;
+  font-weight: bold;
+
+  color: var(--red);
+
+  background: rgba(255, 70, 80, 0.08);
+
+  border: 1px solid rgba(255, 70, 80, 0.15);
+}
+
+.section-heading h2 {
+  font-size: 13px;
+
+  letter-spacing: 0.4px;
+}
+
+.section-heading p {
+  margin-top: 3px;
+
+  font-size: 10px;
+
+  color: var(--muted);
+  letter-spacing: 0.5px;
+}
+
+/* =========================
+   EMERGENCY CARDS
+========================= */
+
+.emergency-grid {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 8px;
+}
+
+.emergency-card {
+  min-height: 82px;
+  border-radius: 14px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+  padding: 13px;
+
+  transition:
+    transform 0.2s,
+    border-color 0.2s,
+    background-color 0.2s;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.card-icon {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 9px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.emergency-card:hover {
+  transform: translateY(-2px);
+
+  background: var(--panel-light);
+}
+
+.emergency-card.active {
+  border-color: var(--red);
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 70, 80, 0.15),
+    rgba(255, 70, 80, 0.04)
+  );
+
+  box-shadow: inset 0 0 25px rgba(255, 70, 80, 0.04);
+}
+
+/* .card-icon {
+    width: 29px;
+    height: 29px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 9px;
+
+    margin-bottom: 8px;
+
+    font-size: 18px;
+
+    font-weight: bold;
+} */
+
+.card-icon.medical {
+  color: #ff5660;
+  background: rgba(255, 70, 80, 0.13);
+}
+
+.card-icon.trapped {
+  color: #ffbd4a;
+  background: rgba(255, 189, 74, 0.12);
+}
+
+.card-icon.fire {
+  color: #ff754d;
+  background: rgba(255, 117, 77, 0.12);
+}
+
+.card-icon.shelter {
+  color: #6ebcff;
+  background: rgba(110, 188, 255, 0.12);
+}
+
+.emergency-card span {
+  display: block;
+
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 0.4px;
+}
+
+.emergency-card small {
+  display: block;
+
+  margin-top: 3px;
+
+  font-size: 10px;
+
+  color: var(--muted);
+  letter-spacing: 0.5px;
+}
+
+/* =========================
+   PRIORITY
+========================= */
+
+.section-heading h2 {
+  font-size: 13px;
+  letter-spacing: 0.4px;
+}
+
+.section-heading p {
+  font-size: 10px;
+  letter-spacing: 0.6px;
+}
+
+.priority-options {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 7px;
+}
+
+.priority {
+  text-align: left;
+
+  padding: 10px;
+
+  border-radius: 12px;
+
+  color: var(--muted);
+
+  background: var(--panel);
+
+  border: 1px solid var(--border);
+
+  cursor: pointer;
+
+  letter-spacing: 0.4px;
+}
+
+.priority b {
+  display: block;
+
+  font-size: 9px;
+  letter-spacing: 0.4px;
+}
+
+.priority span {
+  display: block;
+
+  margin-top: 3px;
+
+  font-size: 8px;
+  letter-spacing: 0.6px;
+}
+
+.priority.active {
+  color: white;
+
+  border-color: var(--red);
+
+  background: rgba(255, 70, 80, 0.12);
+}
+
+/* =========================
+   PEOPLE
+========================= */
+
+.people-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 9px;
+
+  background: var(--panel);
+
+  border: 1px solid var(--border);
+
+  border-radius: 15px;
+}
+
+.people-control button {
+  width: 42px;
+  height: 42px;
+
+  border-radius: 11px;
+
+  border: 1px solid var(--border);
+
+  background: var(--panel-light);
+
+  color: white;
+
+  font-size: 22px;
+
+  cursor: pointer;
+}
+
+.people-control button:active {
+  transform: scale(0.94);
+}
+
+.people-number {
+  text-align: center;
+}
+
+.people-number strong {
+  display: block;
+
+  font-size: 25px;
+
+  letter-spacing: 0.4px;
+}
+
+.people-number span {
+  font-size: 10px;
+
+  color: var(--muted);
+
+  letter-spacing: 0.5px;
+}
+
+/* =========================
+   LOCATION
+========================= */
+
+.location-card {
+  padding: 13px;
+
+  border-radius: 15px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(35, 211, 161, 0.07),
+    rgba(15, 23, 37, 0.8)
+  );
+
+  border: 1px solid rgba(39, 215, 160, 0.16);
+}
+
+.location-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+}
+
+.gps-indicator {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+}
+
+#gpsDot {
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+
+  background: #858b99;
+}
+
+#gpsDot.active {
+  background: var(--green);
+
+  box-shadow: 0 0 12px var(--green);
+}
+
+.gps-indicator strong {
+  display: block;
+
+  font-size: 11px;
+  letter-spacing: 0.4px;
+}
+
+.gps-indicator small {
+  display: block;
+
+  margin-top: 3px;
+
+  font-size: 9px;
+
+  color: var(--muted);
+  letter-spacing: 0.5px;
+}
+
+.locate-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  padding: 8px 10px;
+
+  border-radius: 9px;
+
+  border: 1px solid rgba(39, 215, 160, 0.4);
+
+  color: var(--green);
+
+  background: rgba(39, 215, 160, 0.06);
+
+  font-size: 9px;
+
+  cursor: pointer;
+}
+
+.locate-btn svg {
+  width: 14px;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+.coordinates {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 8px;
+
+  margin-top: 12px;
+}
+
+.coordinates > div {
+  padding: 9px;
+
+  border-radius: 9px;
+
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.coordinates label {
+  display: block;
+
+  font-size: 7px;
+
+  color: var(--muted);
+
+  letter-spacing: 1px;
+
+  margin-bottom: 4px;
+}
+
+.coordinates span {
+  font-family: monospace;
+
+  font-size: 11px;
+}
+
+/* =========================
+   TEXTAREA
+========================= */
+
+textarea {
+  width: 100%;
+
+  min-height: 95px;
+
+  resize: vertical;
+
+  padding: 13px;
+
+  border-radius: 14px;
+
+  background: var(--panel);
+
+  border: 1px solid var(--border);
+
+  color: white;
+
+  outline: none;
+
+  font-family: inherit;
+
+  font-size: 12px;
+
+  line-height: 1.5;
+}
+
+textarea::placeholder {
+  color: #606878;
+}
+
+textarea:focus {
+  border-color: rgba(255, 70, 80, 0.55);
+
+  box-shadow: 0 0 0 3px rgba(255, 70, 80, 0.07);
+}
+
+.textarea-footer {
+  display: flex;
+  justify-content: space-between;
+
+  margin-top: 5px;
+
+  padding: 0 3px;
+
+  font-size: 8px;
+
+  color: var(--muted);
+}
+
+/* =========================
+   BROADCAST BUTTON
+========================= */
+
+.broadcast-btn {
+  width: 100%;
+
+  min-height: 57px;
+
+  border: 0;
+
+  border-radius: 15px;
+
+  background: linear-gradient(135deg, #ff515a, #ed3540);
+
+  color: white;
+
+  font-size: 16px;
+  font-weight: bold;
+
+  cursor: pointer;
+
+  box-shadow: 0 12px 30px rgba(255, 65, 75, 0.2);
+
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+
+  letter-spacing: 1px;
+}
+
+.broadcast-btn:hover {
+  transform: translateY(-2px);
+
+  box-shadow: 0 16px 35px rgba(255, 65, 75, 0.28);
+}
+
+.broadcast-btn:active {
+  transform: scale(0.98);
+}
+
+.button-normal,
+.button-loading {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+}
+
+.button-normal svg {
+  width: 19px;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+.button-loading {
+  display: none;
+}
+
+.broadcast-btn.loading .button-normal {
+  display: none;
+}
+
+.broadcast-btn.loading .button-loading {
+  display: flex;
+}
+
+.spinner {
+  width: 17px;
+  height: 17px;
+
+  border: 2px solid rgba(255, 255, 255, 0.3);
+
+  border-top-color: white;
+
+  border-radius: 50%;
+
+  animation: spin 0.7s linear infinite;
+}
+
+.privacy-note {
+  text-align: center;
+
+  margin-top: 10px;
+
+  font-size: 8px;
+
+  color: #626b7d;
+
+  line-height: 1.5;
+}
+
+/* =========================
+   SUCCESS
+========================= */
+
+.success-screen {
+  display: none;
+
+  text-align: center;
+
+  padding: 25px 5px;
+}
+
+.success-screen.visible {
+  display: block;
+}
+
+.success-icon {
+  width: 78px;
+  height: 78px;
+
+  margin: 10px auto 18px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+
+  background: rgba(39, 215, 160, 0.1);
+
+  border: 1px solid rgba(39, 215, 160, 0.35);
+
+  box-shadow: 0 0 50px rgba(39, 215, 160, 0.12);
+
+  animation: successPop 0.5s ease;
+}
+
+.success-icon svg {
+  width: 36px;
+
+  fill: none;
+
+  stroke: var(--green);
+
+  stroke-width: 2;
+}
+
+.success-label {
+  display: inline-block;
+
+  padding: 5px 9px;
+
+  border-radius: 20px;
+
+  background: rgba(39, 215, 160, 0.09);
+
+  color: var(--green);
+
+  font-size: 8px;
+
+  letter-spacing: 1.2px;
+}
+
+.success-screen h2 {
+  margin-top: 13px;
+
+  font-size: 22px;
+}
+
+.success-screen > p {
+  margin: 9px auto 18px;
+
+  max-width: 350px;
+
+  color: var(--muted);
+
+  font-size: 11px;
+
+  line-height: 1.6;
+}
+
+.broadcast-id {
+  padding: 15px;
+
+  border-radius: 13px;
+
+  background: var(--panel);
+
+  border: 1px solid var(--border);
+}
+
+.broadcast-id span {
+  display: block;
+
+  font-size: 8px;
+
+  color: var(--muted);
+
+  letter-spacing: 1.3px;
+}
+
+.broadcast-id strong {
+  display: block;
+
+  margin-top: 6px;
+
+  font-family: monospace;
+
+  font-size: 20px;
+
+  letter-spacing: 2px;
+
+  color: var(--red);
+}
+
+.success-info {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 8px;
+
+  margin-top: 8px;
+}
+
+.success-info div {
+  padding: 11px;
+
+  border-radius: 12px;
+
+  background: var(--panel);
+
+  border: 1px solid var(--border);
+}
+
+.success-info span {
+  display: block;
+
+  font-size: 7px;
+
+  color: var(--muted);
+
+  letter-spacing: 1px;
+}
+
+.success-info strong {
+  display: block;
+
+  margin-top: 5px;
+
+  font-size: 9px;
+}
+
+.online-text {
+  color: var(--green);
+}
+
+.keep-connected {
+  margin-top: 18px !important;
+
+  color: #ffbd4a !important;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+
+  margin-top: 20px;
+
+  color: #4f5869;
+
+  font-size: 7px;
+
+  letter-spacing: 1px;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes pulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 1;
+  }
+
+  70% {
+    transform: scale(1.3);
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes successPop {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 430px) {
+  body {
+    padding: 8px;
+  }
+
+  .app {
+    padding: 17px;
+
+    border-radius: 20px;
+  }
+
+  .header h1 {
+    font-size: 20px;
+  }
+
+  .network-status {
+    font-size: 8px;
+  }
+
+  .status-banner {
+    padding: 11px;
+  }
+
+  .emergency-card {
+    min-height: 78px;
+  }
+
+  .location-top {
+    align-items: flex-start;
+  }
+
+  .locate-btn {
+    flex-shrink: 0;
+  }
+
+  .broadcast-btn {
+    min-height: 59px;
+  }
+}
