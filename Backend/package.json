@@ -26,7 +26,7 @@
     "ws": "^8.18.0"
   },
   "devDependencies": {
-    "nodemon": "^3.1.4"
+    "nodemon": "^1.14.10"
   },
   "optionalDependencies": {
     "@serialport/parser-readline": "^12.0.0",
